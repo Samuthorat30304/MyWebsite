@@ -14,6 +14,79 @@
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <style>
+
+        /* DIRECT OWNER CONTACT */
+
+        .owner-contact {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f8f8;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .owner-contact h2 {
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .owner-contact p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .owner-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .owner-buttons a {
+            padding: 12px 22px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .call-btn {
+            background: #2196F3;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+        }
+
+        .email-btn {
+            background: #E53935;
+        }
+
+        .owner-buttons a:hover {
+            transform: translateY(-4px);
+            opacity: 0.9;
+        }
+
+        .owner-buttons i {
+            margin-right: 7px;
+        }
+
+        @media(max-width:600px) {
+            .owner-buttons {
+                flex-direction: column;
+            }
+
+            .owner-buttons a {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -52,9 +125,7 @@
 
         <h1>Contact Us</h1>
 
-        <p>
-            Get In Touch With Us
-        </p>
+        <p>Get In Touch With Us</p>
 
     </section>
 
@@ -115,6 +186,57 @@
 
         </div>
 
+        <!-- DIRECT OWNER CONTACT -->
+
+        <div class="owner-contact">
+
+            <h2>
+                <i class="fas fa-headset"></i>
+                Direct Contact With Owner
+            </h2>
+
+            <p>
+                For Orders & Enquiries, Contact Us Directly
+            </p>
+
+            <div class="owner-buttons">
+
+                <!-- CALL OWNER -->
+
+                <a href="tel:+917058163292"
+                   class="call-btn">
+
+                    <i class="fas fa-phone"></i>
+                    Call Owner
+
+                </a>
+
+                <!-- WHATSAPP OWNER -->
+
+                <a href="https://wa.me/917058163292"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="whatsapp-btn">
+
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp Owner
+
+                </a>
+
+                <!-- EMAIL OWNER -->
+
+                <a href="mailto:karankale494@gmail.com"
+                   class="email-btn">
+
+                    <i class="fas fa-envelope"></i>
+                    Email Owner
+
+                </a>
+
+            </div>
+
+        </div>
+
     </section>
 
     <!-- FOOTER -->
@@ -131,15 +253,28 @@
                 Strong Construction Starts With Strong Products
             </p>
 
+            <!-- SOCIAL MEDIA -->
+
             <div class="social-icons">
 
-                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
 
-                <a href="https://www.instagram.com/ssscementproduct?evlk=MWt0MW9oenl1YXIyNA%3D%3D&utm_source=qrhttps://www.instagram.com/ssscementproduct?evlk=MWt0MW9oenl1YXIyNA%3D%3D&utm_source=qr"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.instagram.com/ssscementproduct/"
+                   target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
 
-                <a href="https://wa.me/message/QBF3JJF757YKG1"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/message/QBF3JJF757YKG1"
+                   target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
 
-                <a href="https://youtube.com/@ssscementproduct?si=bHx52PmU7Z_BRgfGhttps://youtube.com/@ssscementproduct?si=bHx52PmU7Z_BRgfG"><i class="fab fa-youtube"></i></a>
+                <a href="https://youtube.com/@ssscementproduct"
+                   target="_blank">
+                    <i class="fab fa-youtube"></i>
+                </a>
 
             </div>
 
@@ -157,52 +292,72 @@
 
     <!-- JAVASCRIPT -->
 
-   <script>
-async function showMessage(event) {
-    event.preventDefault();
+    <script>
 
-    const form = event.target;
+    async function showMessage(event) {
 
-    const formData = {
-        name: form.name.value,
-        email: form.email.value,
-        mobile: form.mobile.value,
-        message: form.message.value
-    };
+        event.preventDefault();
 
-    try {
+        const form = event.target;
 
-        const response = await fetch("/api/contact", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(formData)
-        });
+        const formData = {
 
-        const data = await response.json();
+            name: form.name.value,
+            email: form.email.value,
+            mobile: form.mobile.value,
+            message: form.message.value
 
-        if (data.success) {
-            alert("Message sent successfully!");
-            form.reset();
-        } else {
-            alert(data.message || "Failed to send message");
+        };
+
+        try {
+
+            const response = await fetch("/api/contact", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(formData)
+
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+
+                alert("Message sent successfully!");
+                form.reset();
+
+            } else {
+
+                alert(data.message || "Failed to send message");
+
+            }
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Server Error");
+
         }
 
-    } catch (error) {
-        console.error(error);
-        alert("Server Error");
     }
-}
 
-function topFunction() {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-</script>
+    function topFunction() {
+
+        window.scrollTo({
+
+            top: 0,
+            behavior: "smooth"
+
+        });
+
+    }
+
+    </script>
+
 </body>
 
 </html>
-```
