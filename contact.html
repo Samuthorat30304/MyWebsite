@@ -74,7 +74,14 @@
             margin-right: 7px;
         }
 
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
         @media(max-width:600px) {
+
             .owner-buttons {
                 flex-direction: column;
             }
@@ -83,6 +90,7 @@
                 width: 100%;
                 box-sizing: border-box;
             }
+
         }
 
     </style>
@@ -97,7 +105,7 @@
 
         <div class="logo">
 
-            <img src="images/logo.png">
+            <img src="images/logo.png" alt="SSS Cement Logo">
 
             <h2>SSS Cement</h2>
 
@@ -119,6 +127,7 @@
 
     </header>
 
+
     <!-- PAGE BANNER -->
 
     <section class="page-banner">
@@ -129,11 +138,13 @@
 
     </section>
 
+
     <!-- CONTACT SECTION -->
 
     <section class="contact-section">
 
         <div class="contact-container">
+
 
             <!-- CONTACT FORM -->
 
@@ -143,20 +154,36 @@
 
                 <form onsubmit="showMessage(event)">
 
-                    <input type="text" name="name"
-                        placeholder="Enter Your Name" required>
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter Your Name"
+                        required
+                    >
 
-                    <input type="email" name="email"
-                        placeholder="Enter Email" required>
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter Email (Optional)"
+                    >
 
-                    <input type="text" name="mobile"
-                        placeholder="Enter Mobile Number" required>
+                    <input
+                        type="tel"
+                        name="mobile"
+                        placeholder="Enter Mobile Number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        minlength="10"
+                        required
+                    >
 
-                    <textarea name="message"
+                    <textarea
+                        name="message"
                         placeholder="Write Your Message"
-                        required></textarea>
+                        required
+                    ></textarea>
 
-                    <button type="submit">
+                    <button type="submit" id="submitBtn">
                         Send Message
                     </button>
 
@@ -164,7 +191,8 @@
 
             </div>
 
-            <!-- CONTACT INFO -->
+
+            <!-- CONTACT INFORMATION -->
 
             <div class="contact-info">
 
@@ -179,12 +207,18 @@
                 <p>✉ karankale494@gmail.com</p>
 
                 <iframe
-                    src="https://maps.google.com/maps?q=Vadgaonpan%20Sangamner&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                    src="https://maps.google.com/maps?q=Vadgaonpan%20Sangamner&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="250"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy">
                 </iframe>
 
             </div>
 
         </div>
+
 
         <!-- DIRECT OWNER CONTACT -->
 
@@ -211,6 +245,7 @@
 
                 </a>
 
+
                 <!-- WHATSAPP OWNER -->
 
                 <a href="https://wa.me/917058163292"
@@ -222,6 +257,7 @@
                     WhatsApp Owner
 
                 </a>
+
 
                 <!-- EMAIL OWNER -->
 
@@ -239,6 +275,7 @@
 
     </section>
 
+
     <!-- FOOTER -->
 
     <footer>
@@ -253,30 +290,51 @@
                 Strong Construction Starts With Strong Products
             </p>
 
-            <!-- SOCIAL MEDIA -->
+
+            <!-- SOCIAL MEDIA LINKS -->
 
             <div class="social-icons">
 
-                <a href="#" target="_blank">
+                <a href="#"
+                   target="_blank"
+                   aria-label="Facebook">
+
                     <i class="fab fa-facebook-f"></i>
+
                 </a>
+
 
                 <a href="https://www.instagram.com/ssscementproduct/"
-                   target="_blank">
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+
                     <i class="fab fa-instagram"></i>
+
                 </a>
+
 
                 <a href="https://wa.me/message/QBF3JJF757YKG1"
-                   target="_blank">
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="WhatsApp">
+
                     <i class="fab fa-whatsapp"></i>
+
                 </a>
 
+
                 <a href="https://youtube.com/@ssscementproduct"
-                   target="_blank">
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="YouTube">
+
                     <i class="fab fa-youtube"></i>
+
                 </a>
 
             </div>
+
 
             <p class="copyright">
                 © 2026 Shree Sai Cement Product
@@ -286,9 +344,13 @@
 
     </footer>
 
+
     <!-- TOP BUTTON -->
 
-    <button class="topBtn" onclick="topFunction()">↑</button>
+    <button class="topBtn" onclick="topFunction()">
+        ↑
+    </button>
+
 
     <!-- JAVASCRIPT -->
 
@@ -300,14 +362,36 @@
 
         const form = event.target;
 
+        const submitBtn = document.getElementById("submitBtn");
+
         const formData = {
 
-            name: form.name.value,
-            email: form.email.value,
-            mobile: form.mobile.value,
-            message: form.message.value
+            name: form.name.value.trim(),
+
+            email: form.email.value.trim() || "",
+
+            mobile: form.mobile.value.trim(),
+
+            message: form.message.value.trim()
 
         };
+
+
+        // VALIDATION
+
+        if (!/^[0-9]{10}$/.test(formData.mobile)) {
+
+            alert("Please enter a valid 10 digit mobile number.");
+
+            return;
+
+        }
+
+
+        submitBtn.disabled = true;
+
+        submitBtn.innerText = "Sending...";
+
 
         try {
 
@@ -316,40 +400,60 @@
                 method: "POST",
 
                 headers: {
+
                     "Content-Type": "application/json"
+
                 },
 
                 body: JSON.stringify(formData)
 
             });
 
+
             const data = await response.json();
 
-            if (data.success) {
 
-                alert("Message sent successfully!");
+            if (response.ok && data.success) {
+
+                alert("Thank you! Your message has been sent successfully. We will contact you soon.");
+
                 form.reset();
 
             } else {
 
-                alert(data.message || "Failed to send message");
+                alert(data.message || "Failed to send message. Please try again.");
 
             }
 
-        } catch (error) {
+        }
 
-            console.error(error);
-            alert("Server Error");
+        catch (error) {
+
+            console.error("Contact Form Error:", error);
+
+            alert("Server Error! Please try again later.");
+
+        }
+
+        finally {
+
+            submitBtn.disabled = false;
+
+            submitBtn.innerText = "Send Message";
 
         }
 
     }
+
+
+    // BACK TO TOP
 
     function topFunction() {
 
         window.scrollTo({
 
             top: 0,
+
             behavior: "smooth"
 
         });
