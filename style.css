@@ -708,7 +708,27 @@ nav ul li a:hover{
 .imgbox img:hover{
     transform:scale(1.08);
 }
+.floating-whatsapp {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 25px;
+    right: 25px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 35px;
+    line-height: 60px;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
 
+.floating-whatsapp:hover {
+    background: #128C7E;
+    transform: scale(1.1);
+}
 /* CONTENT */
 
 .content{
